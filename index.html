@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Cut - Links</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* Google Fonts imports */
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        /* CSS Variables for easy theming */
+        :root {
+            --primary-color: #ffd700;
+            --secondary-color: #ff8c00;
+            --accent-color: #ff4500;
+            --dark-bg: #0a0a0a;
+            --darker-bg: #000000;
+            --card-bg: rgba(30, 30, 30, 0.8);
+            --text-light: #ffffff;
+            --text-muted: #bbbbbb;
+            --transition-speed: 0.4s;
+            --border-radius: 16px;
+        }
+        
+        /* Smooth scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--darker-bg);
+            background: radial-gradient(circle at center, var(--dark-bg) 0%, var(--darker-bg) 100%);
+            color: var(--text-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            text-align: center;
+            overflow-x: hidden;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        /* Intro Loader Animation */
+        .intro-loader {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, var(--dark-bg) 0%, var(--darker-bg) 100%);
+            z-index: 1000;
+            opacity: 1;
+            transition: opacity 1s ease-out;
+        }
+        
+        .rotating-logo-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .rotating-logo-container::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            right: -8px;
+            bottom: -8px;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color), var(--accent-color)) border-box;
+            -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            animation: glowing-border-rotate 4s linear infinite;
+            z-index: -1;
+        }
+        
+        .rotating-logo {
+            width: 135px;
+            height: 135px;
+            border-radius: 50%;
+            animation: rotate 2s linear infinite, logo-glow 1.5s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glowing-border-rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes logo-glow {
+            from { box-shadow: 0 0 8px var(--primary-color), 0 0 16px var(--secondary-color); }
+            to { box-shadow: 0 0 16px var(--primary-color), 0 0 24px var(--secondary-color), 0 0 32px var(--accent-color); }
+        }
+        
+        /* Main Container */
+        .container {
+            max-width: 450px;
+            width: 92%;
+            padding: 30px 25px;
+            background: rgba(20, 20, 20, 0.85);
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(255, 215, 0, 0.15);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            box-shadow: 
+                0 0 20px rgba(0, 0, 0, 0.5),
+                0 0 40px rgba(255, 215, 0, 0.15);
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 
+                opacity 0.8s cubic-bezier(0.34, 1.56, 0.64, 1),
+                transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,215,0,0.1) 0%, transparent 70%);
+            animation: container-light 15s linear infinite;
+            z-index: -1;
+        }
+
+        .container.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes container-light {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Logo and Title Section */
+        .logo-container {
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .glowing-logo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(255, 215, 0, 0.2);
+            box-shadow: 
+                0 0 20px rgba(255, 215, 0, 0.3),
+                inset 0 0 20px rgba(255, 215, 0, 0.1);
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+            animation: logo-glow 2s ease-in-out infinite alternate;
+        }
+        
+        .glowing-logo:hover {
+            transform: scale(1.05) rotate(5deg);
+            box-shadow: 
+                0 0 30px rgba(255, 215, 0, 0.5),
+                inset 0 0 25px rgba(255, 215, 0, 0.2);
+        }
+        
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            text-shadow: 
+                0 0 10px rgba(255, 215, 0, 0.7),
+                0 0 20px rgba(255, 215, 0, 0.4);
+            margin-bottom: 5px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            transition: all 0.5s ease;
+        }
+        
+        /* Link Cards */
+        .links-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .link-card {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 18px;
+            text-decoration: none;
+            color: var(--text-light);
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            font-size: 1.15rem;
+            font-weight: 600;
+            transition: all var(--transition-speed) cubic-bezier(0.25, 1, 0.5, 1);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 215, 0, 0.1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .link-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, 
+                rgba(255, 215, 0, 0.2) 0%, 
+                rgba(255, 140, 0, 0.2) 50%, 
+                rgba(255, 69, 0, 0.2) 100%);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity var(--transition-speed) ease;
+        }
+        
+        .link-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg,
+                transparent,
+                rgba(255, 255, 255, 0.1),
+                transparent);
+            transition: left 0.7s ease;
+        }
+        
+        .link-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 
+                0 8px 25px rgba(255, 140, 0, 0.3),
+                0 0 0 1px rgba(255, 215, 0, 0.3);
+        }
+        
+        .link-card:hover::before {
+            opacity: 1;
+        }
+        
+        .link-card:hover::after {
+            left: 100%;
+        }
+        
+        .link-card .icon {
+            font-size: 1.6rem;
+            margin-right: 12px;
+            color: var(--primary-color);
+            text-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+            transition: all var(--transition-speed) ease;
+            min-width: 30px;
+            text-align: center;
+        }
+        
+        .link-card:hover .icon {
+            transform: scale(1.15);
+            color: var(--text-light);
+            text-shadow: 0 0 15px var(--text-light);
+        }
+        
+        .link-card-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        /* Specific card colors */
+        .link-card:nth-child(1) { --card-color: #E1306C; } /* Instagram */
+        .link-card:nth-child(2) { --card-color: #1877F2; } /* Facebook */
+        .link-card:nth-child(3) { --card-color: #34B7F1; } /* Google */
+        .link-card:nth-child(4) { --card-color: #25D366; } /* WhatsApp */
+        .link-card:nth-child(5) { --card-color: #FFD700; } /* Call */
+        
+        .link-card:nth-child(1):hover .icon { color: #E1306C; }
+        .link-card:nth-child(2):hover .icon { color: #1877F2; }
+        .link-card:nth-child(3):hover .icon { color: #34B7F1; }
+        .link-card:nth-child(4):hover .icon { color: #25D366; }
+        .link-card:nth-child(5):hover .icon { color: #FFD700; }
+        
+        /* Name Section with Instagram Logo */
+        .name-section {
+            margin-top: 20px;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            font-style: italic;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .instagram-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .instagram-link:hover {
+            color: #E1306C;
+            transform: translateY(-2px);
+        }
+        
+        .instagram-icon {
+            font-size: 1.4rem;
+            margin-left: 8px;
+            color: #E1306C;
+            transition: transform 0.3s ease;
+        }
+        
+        .instagram-link:hover .instagram-icon {
+            transform: scale(1.1);
+        }
+        
+        /* Footer */
+        footer {
+            margin-top: 15px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+        
+        footer p {
+            position: relative;
+            display: inline-block;
+        }
+        
+        footer p::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+            transition: width 0.5s ease;
+        }
+        
+        footer:hover p::after {
+            width: 100%;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 480px) {
+            .container {
+                padding: 25px 20px;
+                width: 95%;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .glowing-logo {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .link-card {
+                padding: 16px;
+                font-size: 1rem;
+            }
+            
+            .link-card .icon {
+                font-size: 1.4rem;
+                margin-right: 10px;
+            }
+            
+            .name-section {
+                font-size: 1rem;
+            }
+            
+            .instagram-icon {
+                font-size: 1.2rem;
+                margin-left: 5px;
+            }
+        }
+
+        @media (max-width: 350px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .name-section {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="intro-loader">
+        <div class="rotating-logo-container">
+            <img src="https://archive.org/download/creative-cut-logo-page-0001/Creative%20Cut%20Logo_page-0001.jpg" alt="Creative Cut Logo" class="rotating-logo">
+        </div>
+    </div>
+
+    <div class="container" style="display: none;">
+        <header>
+            <div class="logo-container">
+                <img src="https://archive.org/download/creative-cut-logo-page-0001/Creative%20Cut%20Logo_page-0001.jpg" alt="Creative Cut Logo" class="glowing-logo">
+            </div>
+            <h1>Creative Cut</h1>
+        </header>
+        
+        <main class="links-container">
+            <a href="https://www.instagram.com/creativecutjo?igsh=d2p1MzJwNTl2eWw4&utm_source=qr" class="link-card" target="_blank">
+                <span class="link-card-content">
+                    <span class="icon"><i class="fab fa-instagram"></i></span>
+                    <span>Instagram</span>
+                </span>
+            </a>
+            <a href="https://www.facebook.com/creativecutjo?mibextid=wwXIfr&rdid=5JwPPhrs2J6iPjv4&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F14EqEbHpvvd%2F%3Fmibextid%3DwwXIfr#" class="link-card" target="_blank">
+                <span class="link-card-content">
+                    <span class="icon"><i class="fab fa-facebook-f"></i></span>
+                    <span>Facebook</span>
+                </span>
+            </a>
+            <a href="https://www.google.com/maps/place/Creative+Cut/@31.9925789,35.8484361,17z/data=!3m1!4b1!4m6!3m5!1s0x151ca14d7c37d143:0xa6c7db3aab181ade!8m2!3d31.9925789!4d35.8484361!16s%2Fg%2F11jnsn7p8h?entry=ttu&g_ep=EgoyMDI1MDczMC4wIKXMDSoASAFQAw%3D%3D" class="link-card" target="_blank">
+                <span class="link-card-content">
+                    <span class="icon"><i class="fas fa-map-marker-alt"></i></span>
+                    <span>Google Reviews</span>
+                </span>
+            </a>
+            <a href="https://wa.me/+962780060081" class="link-card" target="_blank">
+                <span class="link-card-content">
+                    <span class="icon"><i class="fab fa-whatsapp"></i></span>
+                    <span>WhatsApp</span>
+                </span>
+            </a>
+            <a href="tel:+962780060081" class="link-card">
+                <span class="link-card-content">
+                    <span class="icon"><i class="fas fa-phone-alt"></i></span>
+                    <span>Call Us</span>
+                </span>
+            </a>
+        </main>
+        
+        
+        <h4>© 2025 Developed By</h4>
+        <footer>
+            
+            <a href="https://www.instagram.com/laithdeveloper" class="instagram-link" target="_blank">
+                <i class="fab fa-instagram instagram-icon"> </i> &nbsp; <h4> Laith AL-Arabiat </h4>
+               
+            </a>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const loader = document.querySelector(".intro-loader");
+            const mainContent = document.querySelector(".container");
+
+            // Preload the logo image
+            const logoImg = new Image();
+            logoImg.src = "https://archive.org/download/creative-cut-logo-page-0001/Creative%20Cut%20Logo_page-0001.jpg";
+            
+            logoImg.onload = function() {
+                setTimeout(function() {
+                    loader.style.opacity = "0";
+                    setTimeout(function() {
+                        loader.style.display = "none";
+                        mainContent.style.display = "block";
+                        setTimeout(function() {
+                            mainContent.classList.add("show");
+                        }, 50);
+                    }, 1000); 
+                }, 3000); 
+            };
+        });
+    </script>
+</body>
+</html>
